@@ -11,8 +11,11 @@ QTerminal exports the environment variables $QTERM_DBUS_SERVICE, $QTERM_DBUS_OBJ
 * **columns** and _lines_ define the size in character metrics and default to the global default
 * The **return value** is the pseudo-terminal inside, eg. /dev/pts/9
 
+The special _shell_command_ **__qterm_canvas** will create a non-interactive terminal that can be used by writing into the pseudo-terminal device.
+
 **Example:**<br>
-`qdbus $QTERM_DBUS_SERVICE / newWindow test top "" 80 25`
+`qdbus $QTERM_DBUS_SERVICE / newWindow test top "" 80 25`<br>
+
 ### newWindow termArgs
 **termArgs** is an internal data structure in form of QVariantMap, you cannot use this version from qdbus
 ### getWindows
