@@ -4,8 +4,7 @@ DBus is the de-facto standard IPC in linux envinroments that allows applications
 QTerminal exports the environment variables $QTERM_DBUS_SERVICE, $QTERM_DBUS_OBJECT and $QTERM_DBUS (the combination of the before) for scriptable access.
 
 # Main
-### **newWindow** dbus_id shell_command workdir columns lines => pty
-* **newWindow** dbus_id shell_command workdir columns lines => pty_<br>
+### **newWindow**
 * **dbus_id** is the name of the new window that's used to access it via subsequent dbus calls, the
 * **shell_command** is the process the window will run (defaults to $SHELL, eg. /bin/bash), the
 * **workdir** is by default the $PWD of the running qterminal process (not from where you run qdbus!) and
