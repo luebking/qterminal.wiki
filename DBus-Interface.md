@@ -17,7 +17,7 @@ The special _shell_command_ **__qterm_canvas** will create a non-interactive ter
 `qdbus $QTERM_DBUS_SERVICE / newWindow test top "" 80 25`<br>
 
 ### newWindow termArgs
-**termArgs** is an internal data structure in form of QVariantMap, you cannot use this version from qdbus
+* **termArgs** is an internal data structure in form of QVariantMap, you cannot use this version from qdbus
 ### getWindows
 * The **return value** is a QObjectPath list, with qdbus you will have to use _--literal__ to display it
 
@@ -48,7 +48,7 @@ qdbus $QTERM_DBUS_SERVICE /windows/test closeWindow
 * The **return value** is the pseudo-terminal inside, eg. /dev/pts/9
 
 ### newTab
-**termArgs** is an internal data structure in form of QVariantMap, you cannot use this version from qdbus
+* **termArgs** is an internal data structure in form of QVariantMap, you cannot use this version from qdbus
 * The **return value** is the QObjectPath of the new tab
 
 ### getTabs
