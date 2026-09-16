@@ -13,15 +13,16 @@ QTerminal exports the environment variables $QTERM_DBUS_SERVICE, $QTERM_DBUS_OBJ
 
 The special _shell_command_ **__qterm_canvas** will create a non-interactive terminal that can be used by writing into the pseudo-terminal device.
 
-**Example:**<br>
-`qdbus $QTERM_DBUS_SERVICE / newWindow test top "" 80 25`<br>
+**Example:**
+```
+qdbus $QTERM_DBUS_SERVICE / newWindow test top "" 80 25
+```
 
 ### newWindow termArgs
 * **termArgs** is an internal data structure in form of QVariantMap, you cannot use this version from qdbus
 ### getWindows
-* The **return value** is a QObjectPath list, with qdbus you will have to use _--literal__ to display it
+* The **return value** is a QObjectPath list, with qdbus you will have to use `qdbus --literal $QTERM_DBUS_SERVICE / getWindows` to display it
 
-`qdbus --literal $QTERM_DBUS_SERVICE / getWindows`
 ### getActiveWindow
 * The **return value** is the QObjectPath of the active window (or "/" if no terminal is the active window)
 ### isDropMode
@@ -35,12 +36,12 @@ The special _shell_command_ **__qterm_canvas** will create a non-interactive ter
 This is meant for global shortcuts and constitutes a tri-state: inactive windows will be shown and activated, active windows will be hidden (not minimized)
 ### closeWindow
 
-**Example:**<br>
-`qdbus $QTERM_DBUS_SERVICE / newWindow test "" "" "" ""
+**Example:**
+```
+qdbus $QTERM_DBUS_SERVICE / newWindow test "" "" "" ""
 qdbus $QTERM_DBUS_SERVICE /windows/test activateOrHide
 qdbus $QTERM_DBUS_SERVICE /windows/test closeWindow
-`
-
+```
 ### newTab
 * **dbus_id** is the name of the new tab that's used to access it via subsequent dbus calls, the
 * **shell_command** is the process the window will run (defaults to $SHELL, eg. /bin/bash), the
@@ -85,8 +86,11 @@ qdbus $QTERM_DBUS_SERVICE /windows/test closeWindow
 This is the same function as in the window object, provided here for convenience
 ### setColorScheme
 * **scheme_name** is the name of the color scheme to use (not path nor suffix)
-**Example:**<br>
-`qdbus $QTERM_DBUS_SERVICE $QTERM_DBUS_OBJECT setColorScheme Solarized`
+
+**Example:**
+```
+qdbus $QTERM_DBUS_SERVICE $QTERM_DBUS_OBJECT setColorScheme Solarized
+```
 ### setBackgroundImage
 * **file** is the path to the image file to use as background
 * **mode** is a number that controls how the image is displayed
@@ -100,21 +104,26 @@ This is the same function as in the window object, provided here for convenience
 8. TopRight
 9. BottomLeft
 10. BottomRight
-**Example:**<br>
-`qdbus $QTERM_DBUS_SERVICE $QTERM_DBUS_OBJECT setBackgroundImage ~/.local/share/backdrops/logo.png 8`
+
+**Example:**
+```
+qdbus $QTERM_DBUS_SERVICE $QTERM_DBUS_OBJECT setBackgroundImage ~/.local/share/backdrops/logo.png 8
+```
 
 ### setFont
 * **font_name**
 * **point_size**
-**Example:**<br>
-`qdbus $QTERM_DBUS_SERVICE $QTERM_DBUS_OBJECT setFont "MonoFur Nerd Font" 13`
+
+**Example:**
+```
+qdbus $QTERM_DBUS_SERVICE $QTERM_DBUS_OBJECT setFont "MonoFur Nerd Font" 13
+```
 
 ### setSize
 * **columns**
 * **lines**
 
-### splitVertical
-### splitHorizontal
+### splitVertical<br>splitHorizontal
 Create a new terminal tile, below or right of the current one
 * **dbus_id** is the name of the new tab that's used to access it via subsequent dbus calls, the
 * **shell_command** is the process the window will run (defaults to $SHELL, eg. /bin/bash), the
@@ -122,9 +131,8 @@ Create a new terminal tile, below or right of the current one
 * **newPercent** is how much of the size of the current terminal will be used for the new one
 * The **return value** is the pseudo-terminal inside, eg. /dev/pts/9
 
-### splitVertical
-### splitHorizontal
-**termArgs** is an internal data structure in form of QVariantMap, you cannot use this version from qdbus
+### splitVertical<br>splitHorizontal
+* **termArgs** is an internal data structure in form of QVariantMap, you cannot use this version from qdbus
 * The **return value** is the QObjectPath of the new terminal
 
 ### sendText
